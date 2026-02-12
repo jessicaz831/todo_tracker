@@ -1,0 +1,46 @@
+<%= form_with(model: task) do |form| %>
+  <% if task.errors.any? %>
+
+    <div class="message is-danger">
+      <div class="message-header">
+        <p><%= pluralize(task.errors.count, "error") %> prohibited this task from being saved:</p>
+      </div>
+      <div class="message-body">
+        <ul>
+          <% task.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title, class: "label"%>
+    <%= form.text_field :title, class: "input" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :desc, class: "label" %>
+    <%= form.text_field :desc, class: "input" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :completed, class: "label" %>
+    <%= form.checkbox :completed, class: "checkbox" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :priority, class: "label" %>
+    <%= form.number_field :priority, class: "input", min: 0, max: 3 %>
+  </div>
+
+  <div class="field">
+    <%= form.label :due_date, class: "label" %>
+    <%= form.datetime_field :due_date, class: "input" %>
+  </div>
+
+  <div class="field">
+    <%= form.submit class: "button is-success" %>
+  </div>
+<% end %>

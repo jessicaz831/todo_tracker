@@ -1,0 +1,39 @@
+<% content_for :title do %>
+  <%= @task.title %>
+<% end %>
+
+<div class="columns is-centered mt-6">
+  <div class="column is-one-third">
+    <nav class="panel is-link">
+      <p class="panel-heading">
+        <%= @task.title %>
+      </p>
+
+      <div class="panel-block">
+        Description: <%= @task.desc %>
+      </div>
+
+      <div class="panel-block">
+        Completed:
+      <%= @task.completed %>
+      </div>
+
+      <div class="panel-block">
+        Priority:
+        <%= @task.priority %>
+      </div>
+
+      <div class="panel-block">
+        Due date:
+        <%= @task.due_date.to_fs(:nice_date) %>
+      </div>
+    </nav>
+
+    <div class="columns is-mobile">
+      <div class="column">
+        <%= link_to "Edit", edit_task_path(@task), class: "button is-gray" %>
+        <%= link_to "Delete", task_path(@task), method: :delete, data: { confirm: "Are you sure?" }, class: "button is-danger" %>
+      </div>
+    </div>
+  </div>
+</div>
