@@ -3,11 +3,17 @@ class TasksController < ApplicationController
 
   # GET /tasks or /tasks.json
   def index
-    if params[:show_completed] == "true"
-      @tasks = Task.order(completed: :asc)
-    else
-      @tasks = Task.where(completed: false)
+    @tasks = Task.all
+
+    if params[:show_completed] != "true"
+      @tasks = @tasks.where(completed: false)
     end
+
+    if params[:search].present?
+      @tasks = @tasks.where("title LIKE ?", "%#{params[:search]}%")
+    end
+
+    @tasks = @tasks.order(completed: :asc)
   end
 
   # GET /tasks/1 or /tasks/1.json
@@ -63,7 +69,7 @@ class TasksController < ApplicationController
 
   def toggle_complete
     @task.update(completed: !@task.completed)
-    redirect_to tasks_path(show_completed: params[:show_completed]), notice: "Task updated."
+    redirect_to tasks_path(show_completed: params[:show_completed])
   end
 
   private
