@@ -1,9 +1,13 @@
 class TasksController < ApplicationController
-  before_action :set_task, only: %i[ show edit update destroy ]
+  before_action :set_task, only: %i[ show edit update destroy toggle_complete]
 
   # GET /tasks or /tasks.json
   def index
-    @tasks = Task.all
+    if params[:show_completed] == "true"
+      @tasks = Task.order(completed: :asc)
+    else
+      @tasks = Task.where(completed: false)
+    end
   end
 
   # GET /tasks/1 or /tasks/1.json
@@ -55,6 +59,11 @@ class TasksController < ApplicationController
       format.html { redirect_to tasks_path, notice: "Task was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
+  end
+
+  def toggle_complete
+    @task.update(completed: !@task.completed)
+    redirect_to tasks_path(show_completed: params[:show_completed]), notice: "Task updated."
   end
 
   private

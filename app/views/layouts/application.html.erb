@@ -8,7 +8,6 @@
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
 
     <%= yield :head %>
 
@@ -21,19 +20,21 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body class="bg-gray-50 min-h-screen">
     <%= render "shared/header" %>
+
     <% if notice.present? %>
-      <div class="notification is-link is-light"><%= notice %></div>
+      <div class="max-w-2xl mx-auto mt-4 p-4 bg-blue-50 text-blue-700 rounded-lg"><%= notice %></div>
     <% end %>
 
     <% if alert.present? %>
-      <div class="notification is-danger is-light"><%= alert %></div>
+      <div class="max-w-2xl mx-auto mt-4 p-4 bg-red-50 text-red-700 rounded-lg"><%= alert %></div>
     <% end %>
 
-    <div class="container">
+    <div class="max-w-2xl mx-auto px-4">
       <%= yield %>
     </div>
   </body>

@@ -1,28 +1,51 @@
-<% content_for :title do%>
-  ToDo Tracker
-<% end %>
+<div class="mt-8 bg-white rounded-xl shadow-sm overflow-hidden">
+  <%# Header %>
+  <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+    <h1 class="text-xl font-bold text-gray-900">My Tasks</h1>
+    <div class="flex gap-2">
+      <% if params[:show_completed] == "true" %>
+        <%= link_to "Hide Completed", tasks_path, class: "text-sm px-3 py-1 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200" %>
+      <% else %>
+        <%= link_to "Show Completed", tasks_path(show_completed: true), class: "text-sm px-3 py-1 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200" %>
+      <% end %>
+      <%= link_to "+ New", new_task_path, class: "text-sm px-3 py-1 rounded-lg bg-blue-500 text-white hover:bg-blue-600" %>
+    </div>
+  </div>
 
-<div class="columns mt-6 is-centered">
+  <%# Task list %>
   <% @tasks.each do |task| %>
-    <div class="column is-one-third">
-      <div class="card">
-        <header class="card-header">
-          <p class="card-header-title"><%= task.title %></p>
-        </header>
-        <div class="card-content">
-          <div class="content">
-            <p>Description: <span class="has-text-weight-bold"><%= task.desc %></span></p>
-            <p>Completed: <span class="has-text-weight-bold"><%= task.completed %></span></p>
-            <p>Priority: <span class="has-text-weight-bold"><%= task.priority %></span></p>
-            <p>Due date: <span class="has-text-weight-bold"><%= task.due_date.to_fs(:nice_date) %></span></p>
-            <p class="italic">Logged <%= time_ago_in_words(task.created_at) %> ago</p>
-          </div>
+    <div class="group flex items-start gap-3 px-6 py-3 border-b border-gray-50 hover:bg-gray-50">
+      <%# Clickable circle checkbox %>
+      <%= button_to toggle_complete_task_path(task, show_completed: params[:show_completed]), method: :patch, form_class: "inline" do %>
+        <div class="mt-1 w-5 h-5 rounded-full border-2 flex-shrink-0 cursor-pointer hover:border-blue-400
+          <%= task.completed ? 'bg-blue-500 border-blue-500' : 'border-gray-300' %>">
         </div>
-        <div class="card-footer">
-          <%= link_to "Show", task, class: "card-footer-item" %>
-          <%= link_to "Edit", edit_task_path(task), class: "card-footer-item" %>
-          <%= link_to "Delete", task, method: :delete, data: { confirm: "Are you sure?" }, class: "card-footer-item" %>
-        </div>
+      <% end %>
+
+      <%# Task info %>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium <%= task.completed ? 'text-gray-400 line-through' : 'text-gray-900' %>">
+          <%= task.title %>
+        </p>
+        <p class="text-xs text-gray-400 mt-0.5">
+          <%= task.due_date.present? ? "Due: #{task.due_date.to_fs(:nice_date)}" : nil %>
+          <%= task.priority.present? ? "#{'·' if task.due_date.present?} Priority: #{task.priority}" : nil %>
+        </p>
+      </div>
+
+      <%# Actions (visible on hover) %>
+      <div class="flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+        <%= link_to "Show", task, class: "text-xs text-blue-500 hover:text-blue-700" %>
+        <%= link_to "Edit", edit_task_path(task), class: "text-xs text-blue-500 hover:text-blue-700" %>
+        <%= link_to "Delete", task, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "text-xs text-red-500 hover:text-red-700" %>
       </div>
     </div>
   <% end %>
+
+  <%# Empty state %>
+  <% if @tasks.empty? %>
+    <div class="py-8 text-center text-gray-400">
+      No tasks yet. Click "+ New" to create one.
+    </div>
+  <% end %>
+</div>

@@ -1,41 +1,7 @@
-<section class="hero is-link is-small">
-  <!-- Hero head: will stick at the top --> 
-  <div class="hero-head">
-    <nav class="navbar">
-      <div class="container">
-        <div class="navbar-brand">
-          <%= link_to root_path, class: "navbar-item" do %>
-            <span class="has-text-weight-bold is-size-4 ml-4">ToDo</span>
-          <% end %>
-          <span class="navbar-burger" data-target="navbarMenuHeroA">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-        </div>
-        <div id="navbarMenuHeroA" class="navbar-menu">
-          <div class="navbar-end">
-            <span class="navbar-item">
-                <%= link_to "Create new task", new_task_path, class: "button is-success"%>
-            </span>
-          </div>
-        </div>
-      </div>
-    </nav>
-  </div>
-
-  <!-- Hero content: will be in the middle -->
-  <div class="hero-body">
-    <div class="container has-text-centered">
-      <h1 class="title">
-        <% if content_for(:title) %>
-          <%= yield :title %>
-        <% else %>
-          ToDo Tracker
-        <% end %>
-      </h1>
-    </div>
-  </div>
-
+<section class="bg-blue-600 text-white">
+  <nav class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-center">
+    <%= link_to root_path, class: "text-3xl font-bold text-white no-underline" do %>
+      ToDo
+    <% end %>
+  </nav>
 </section>
